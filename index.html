@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Seher Jani 🥺❤️</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:linear-gradient(#ffd6e7,#fff0f5);overflow-x:hidden;text-align:center;min-height:100vh}
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .heart{position:absolute;bottom:-30px;animation:floatUp 4s linear infinite}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+  .card{position:relative;z-index:2;background:white;max-width:420px;margin:25px auto;padding:25px 20px;border-radius:28px;box-shadow:0 10px 30px rgba(255,46,122,.3)}
+  h1{color:#ff2e7a;font-size:33px}
+  p{color:#555;margin:12px 0;line-height:1.7}
+  .hug{font-size:105px;animation:hug 1.2s ease-in-out infinite;display:block}
+  @keyframes hug{0%,100%{transform:scale(1)}50%{transform:scale(1.18) rotate(-4deg)}}
+  .sorry-box{background:#fff0f5;padding:16px;border-radius:16px;margin:15px 0}
+  .sorry-box b{color:#ff2e7a}
+  .btns{margin-top:20px;position:relative;height:70px}
+  button{border:none;padding:14px 28px;border-radius:50px;font-size:17px;font-weight:bold;cursor:pointer}
+  #yes{background:#ff2e7a;color:white;box-shadow:0 5px 15px rgba(255,46,122,.4)}
+  #no{background:#eee;color:#333;position:absolute;right:15px;top:0}
+  #loveMsg{display:none;margin-top:20px}
+  #loveMsg h2{color:#ff2e7a;font-size:27px;animation:hug 1s infinite}
+  .shayari{font-style:italic;color:#a33}
+  .sign{margin-top:18px;color:#ff2e7a;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+  <div style="font-size:42px">🥺💌🎀</div>
+  <h1>Seher Jani Sorry 🥺</h1>
+  <p>Meri pyari si Bestie, meri Jani...<br>Please gussa chhor do na 🥺</p>
+
+  <span class="hug">🧸🤗💖</span>
+  <p><b>Ye lo Alina ki taraf se sab se bara wala hug!</b><br>Bohat miss kar rahi hun tumhe.</p>
+
+  <div class="sorry-box">
+    <p class="shayari">"Tum naraz ho to sab adhoora lagta hai,<br>Tumhari ek muskan se hi mera din poora hota hai."</p>
+    <p>Seher, mujhe pata hai maine tumhe hurt kiya, <b>I'm really sorry Jani.</b><br>Mera wo matlab bilkul nahi tha. Please maaf kar do na.</p>
+  </div>
+
+  <h2 style="color:#ff2e7a">Will You Forgive Me? 🥺</h2>
+  <div class="btns">
+    <button id="yes" onclick="forgiven()">YES, Maaf Kiya 💖</button>
+    <button id="no" onmouseover="runAway()">NO 😤</button>
+  </div>
+
+  <div id="loveMsg">
+    <h2>YAYYY! LOVE YOU BESTIE! ❤️🥰</h2>
+    <p style="font-size:48px">🤗💖🧸💖🤗</p>
+    <p><b>Promise:</b> Ab kabhi tumhe hurt nahi karungi.<br>Tum meri bestie ho, aur hamesha rahogi!</p>
+    <p>Forever Besties? 🎀💕</p>
+  </div>
+
+  <p class="sign">- Tumhari Bestie, Alina ❤️<br>Love You Seher Jani</p>
+</div>
+
+<script>
+  function createHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText=['❤️','💖','💕','🥰','🎀','💗','✨'][Math.floor(Math.random()*7)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(18+Math.random()*25)+'px';
+    document.getElementById('hearts').appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+  setInterval(createHeart,300);
+  function runAway(){
+    const btn=document.getElementById('no');
+    btn.style.left=Math.random()*70+'%';
+    btn.style.top=Math.random()*60+'px';
+    btn.innerText=['NO 😤','Pakro to sahi 😜','Nahi pakar sakti 😂','YES dabao na 🥺'][Math.floor(Math.random()*4)];
+  }
+  function forgiven(){
+    document.getElementById('loveMsg').style.display='block';
+    document.getElementById('yes').innerText='Besties Forever! 💖';
+    for(let i=0;i<60;i++){ setTimeout(createHeart, i*40); }
+    alert('Love You Seher Jani! 🥺❤️ - Alina');
+  }
+</script>
+</body>
+</html>
